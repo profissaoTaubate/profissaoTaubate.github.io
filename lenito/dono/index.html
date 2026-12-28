@@ -122,7 +122,7 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 </head>
 <body>
-<div id="trialBanner" class="hidden"></div>
+<div id="trialBanner">Teste grátis: válido por 7 dias</div>
 <header>
   <img id="logoTopo" alt="Lenito Automóveis">
   <div><div class="tit" id="titTela">Painel do dono</div><div class="sub">Lenito Automóveis — Dono</div></div>
@@ -582,7 +582,10 @@ function ativarCodigo() {
       'Código de ativação inválido. Confira o código recebido e tente de novo.';
   }
 }
-aplicarLicenca();
+try { aplicarLicenca(); } catch (e) {
+  var _b = document.getElementById('trialBanner');
+  if (_b) { _b.textContent = 'Teste grátis: válido por 7 dias'; _b.classList.remove('hidden'); }
+}
 /* ===== fim licença ===== */
 
 /* ===== Sincronização da loja (nuvem) =====
@@ -800,7 +803,15 @@ verificarAtivacaoLoja();
     promptInstalar.userChoice.then(function(){ promptInstalar=null; btn.classList.add('hidden'); });
   };
   if('serviceWorker' in navigator){
-    window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+    var _recarregou=false, _tinhaControlador=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(_recarregou || !_tinhaControlador) return; _recarregou=true; window.location.reload();
+    });
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+        .then(function(reg){ if(reg && reg.update) reg.update(); })
+        .catch(function(){});
+    });
   }
 })();
 /* ponte web no lugar da ponte Android */

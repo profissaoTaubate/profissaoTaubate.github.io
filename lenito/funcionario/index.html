@@ -110,7 +110,7 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 </head>
 <body>
-<div id="trialBanner" class="hidden"></div>
+<div id="trialBanner">Teste grátis: válido por 7 dias</div>
 <header>
   <img id="logoTopo" alt="Lenito Automóveis">
   <div><div class="tit" id="titTela">Estoque</div><div class="sub">Lenito Automóveis</div></div>
@@ -1543,6 +1543,7 @@ telaEstoque();
 
 
 /* ===== Licença: teste de 7 dias + ativação ===== */
+var _ALF = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function _diaLocal(ms) { var d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
 function estadoLicenca(agoraMs, inicioMs, ativado) {
   if (ativado) return { status:'ativado', restam:null };
@@ -1616,7 +1617,10 @@ function verificarAtivacaoManual() {
   if (typeof verificarAtivacaoLoja === 'function') verificarAtivacaoLoja().then(feito, feito);
   else feito();
 }
-aplicarLicenca();
+try { aplicarLicenca(); } catch (e) {
+  var _b = document.getElementById('trialBanner');
+  if (_b) { _b.textContent = 'Teste grátis: válido por 7 dias'; _b.classList.remove('hidden'); }
+}
 /* ===== fim licença ===== */
 
 /* ===== Sincronização da loja (nuvem) =====
@@ -1831,7 +1835,15 @@ verificarAtivacaoLoja();
     promptInstalar.userChoice.then(function(){ promptInstalar=null; btn.classList.add('hidden'); });
   };
   if('serviceWorker' in navigator){
-    window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+    var _recarregou=false, _tinhaControlador=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(_recarregou || !_tinhaControlador) return; _recarregou=true; window.location.reload();
+    });
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+        .then(function(reg){ if(reg && reg.update) reg.update(); })
+        .catch(function(){});
+    });
   }
 })();
 /* ponte web no lugar da ponte Android */
