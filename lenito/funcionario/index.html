@@ -127,7 +127,7 @@
 <div id="bloqueio" class="hidden"><div class="cx">
   <img id="logoBloqueio" alt="Lenito Automóveis">
   <h1 id="titBloqueio">Teste grátis encerrado</h1>
-  <p id="txtBloqueio">Os 5 dias de teste terminaram. Seus carros e checklists continuam salvos, sem apagar nada. A ativação é feita pelo dono/responsável da loja, no aplicativo do dono. Assim que a loja for ativada, este aparelho libera automaticamente — é só estar com internet.</p>
+  <p id="txtBloqueio">Os 7 dias de teste terminaram. Seus carros e checklists continuam salvos, sem apagar nada. A ativação é feita pelo dono/responsável da loja, no aplicativo do dono. Assim que a loja for ativada, este aparelho libera automaticamente — é só estar com internet.</p>
   <button class="btn btn-azul" onclick="verificarAtivacaoManual()">Verificar ativação</button>
   <div class="erro" id="erroAtivacao"></div>
 </div></div>
@@ -1542,13 +1542,13 @@ window.__voltar = function () {
 telaEstoque();
 
 
-/* ===== Licença: teste de 5 dias + ativação ===== */
+/* ===== Licença: teste de 7 dias + ativação ===== */
 function _diaLocal(ms) { var d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
 function estadoLicenca(agoraMs, inicioMs, ativado) {
   if (ativado) return { status:'ativado', restam:null };
   var dias = Math.max(0, Math.round((_diaLocal(agoraMs) - _diaLocal(inicioMs)) / 86400000));
-  if (dias > 5) return { status:'bloqueado', restam:0, dias:dias };
-  return { status:'teste', restam:Math.max(0, 5 - dias), dias:dias };
+  if (dias > 7) return { status:'bloqueado', restam:0, dias:dias };
+  return { status:'teste', restam:Math.max(0, 7 - dias), dias:dias };
 }
 function gerarCodAparelho() {
   var out = '', buf = new Uint8Array(8);
@@ -1565,7 +1565,7 @@ function carregarLicenca() {
   var ativado = false, plano = null;
   try { ativado = localStorage.getItem('lenito_ativado') === '1'; } catch (e) {}
   try { plano = localStorage.getItem('lenito_plano') || null; } catch (e) {}
-  /* Regra do teste de 5 dias: começa na primeira abertura, ancorado na nuvem da loja;
+  /* Regra do teste de 7 dias: começa na primeira abertura, ancorado na nuvem da loja;
      sem cancelar/prorrogar — acabou, bloqueia automaticamente, sem apagar carros. */
   if (!t || !t.inicio || !t.aparelho) {
     t = { inicio:agora, aparelho:gerarCodAparelho(), visto:agora };
@@ -1587,7 +1587,7 @@ function aplicarLicenca() {
   var txt = document.getElementById('txtBloqueio');
   if (licenca.status === 'bloqueado') {
     if (tit) tit.textContent = 'Teste grátis encerrado';
-    if (txt) txt.textContent = 'Os 5 dias de teste terminaram. Seus carros e checklists continuam salvos, sem apagar nada. A ativação é feita pelo dono/responsável da loja, no aplicativo do dono. Assim que a loja for ativada, este aparelho libera automaticamente — é só estar com internet.';
+    if (txt) txt.textContent = 'Os 7 dias de teste terminaram. Seus carros e checklists continuam salvos, sem apagar nada. A ativação é feita pelo dono/responsável da loja, no aplicativo do dono. Assim que a loja for ativada, este aparelho libera automaticamente — é só estar com internet.';
     if (b) b.classList.remove('hidden');
     if (banner) banner.classList.add('hidden');
   } else {
@@ -1595,8 +1595,8 @@ function aplicarLicenca() {
     if (banner) {
       if (licenca.status === 'teste') {
         banner.textContent = licenca.restam > 0
-          ? 'Teste grátis: válido por 5 dias — restam ' + licenca.restam + (licenca.restam === 1 ? ' dia' : ' dias') + ' (assistente de voz liberado no teste).'
-          : 'Teste grátis: válido por 5 dias — último dia (assistente de voz liberado no teste).';
+          ? 'Teste grátis: válido por 7 dias — restam ' + licenca.restam + (licenca.restam === 1 ? ' dia' : ' dias') + ' (assistente de voz liberado no teste).'
+          : 'Teste grátis: válido por 7 dias — último dia (assistente de voz liberado no teste).';
         banner.classList.remove('hidden');
       } else {
         banner.classList.add('hidden');

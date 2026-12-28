@@ -139,7 +139,7 @@
 <div id="bloqueio" class="hidden"><div class="cx">
   <img id="logoBloqueio" alt="Lenito Automóveis">
   <h1 id="titBloqueio">Teste grátis encerrado</h1>
-  <p id="txtBloqueio">Os 5 dias de teste do aplicativo Lenito Automóveis — Dono (painel do dono) terminaram. Os carros do painel continuam guardados neste aparelho — é só ativar para voltar a usar.</p>
+  <p id="txtBloqueio">Os 7 dias de teste do aplicativo Lenito Automóveis — Dono (painel do dono) terminaram. Os carros do painel continuam guardados neste aparelho — é só ativar para voltar a usar.</p>
   <div class="rotulo">Escolha o plano</div>
   <div class="opcoes" id="opcoesPlano">
     <button type="button" class="opcao" data-plano="funcionario" onclick="selecionarPlano('funcionario')"><span class="preco">R$ 499</span>Funcionário<small>Só o aplicativo dos funcionários. Não inclui o painel do dono.</small></button>
@@ -379,7 +379,7 @@ window.__voltar = function () {
 
 telaPainel();
 
-/* ===== Licença: teste de 5 dias + ativação ===== */
+/* ===== Licença: teste de 7 dias + ativação ===== */
 var _k = [108, 106, 108, 109, 110, 110, 59, 104, 56, 60, 110, 105, 63, 56, 110, 59, 110, 108, 56, 105, 62, 59, 105, 105, 56, 110, 108, 57, 105, 98, 62, 111];
 var _ALF = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function _segredo() { var s=''; for (var i=0;i<_k.length;i++) s += String.fromCharCode(_k[i] ^ 0x5A); return s; }
@@ -406,8 +406,8 @@ function _diaLocal(ms) { var d = new Date(ms); return new Date(d.getFullYear(), 
 function estadoLicenca(agoraMs, inicioMs, ativado) {
   if (ativado) return { status:'ativado', restam:null };
   var dias = Math.round((_diaLocal(agoraMs) - _diaLocal(inicioMs)) / 86400000);
-  if (dias > 5) return { status:'bloqueado', restam:0, dias:dias };
-  return { status:'teste', restam:Math.max(0, 5 - dias), dias:dias };
+  if (dias > 7) return { status:'bloqueado', restam:0, dias:dias };
+  return { status:'teste', restam:Math.max(0, 7 - dias), dias:dias };
 }
 function gerarCodAparelho() {
   var out = '', buf = new Uint8Array(8);
@@ -446,7 +446,7 @@ function aplicarLicenca() {
     ativacaoAntecipadaAberta = false;
     document.getElementById('codAparelho').textContent = licenca.aparelho;
     if (tit) tit.textContent = 'Teste grátis encerrado';
-    if (txt) txt.textContent = 'Os 5 dias de teste do aplicativo Lenito Automóveis — Dono (painel do dono) terminaram. Os carros do painel continuam guardados neste aparelho — é só ativar para voltar a usar.';
+    if (txt) txt.textContent = 'Os 7 dias de teste do aplicativo Lenito Automóveis — Dono (painel do dono) terminaram. Os carros do painel continuam guardados neste aparelho — é só ativar para voltar a usar.';
     if (btnVoltar) btnVoltar.classList.add('hidden');
     if (b) b.classList.remove('hidden');
     if (banner) banner.classList.add('hidden');
@@ -456,8 +456,8 @@ function aplicarLicenca() {
     if (banner) {
       if (licenca.status === 'teste') {
         var msg = licenca.restam > 0
-          ? 'Teste grátis: válido por 5 dias — restam ' + licenca.restam + (licenca.restam === 1 ? ' dia' : ' dias') + '.'
-          : 'Teste grátis: válido por 5 dias — último dia.';
+          ? 'Teste grátis: válido por 7 dias — restam ' + licenca.restam + (licenca.restam === 1 ? ' dia' : ' dias') + '.'
+          : 'Teste grátis: válido por 7 dias — último dia.';
         banner.innerHTML = '';
         var span = document.createElement('span');
         span.textContent = msg;
@@ -482,7 +482,7 @@ function abrirAtivacaoAntecipada() {
   var txt = document.getElementById('txtBloqueio');
   var btnVoltar = document.getElementById('btnVoltarAtivacao');
   if (tit) tit.textContent = 'Ativar agora';
-  if (txt) txt.textContent = 'Não precisa esperar os 5 dias grátis acabarem: escolha o plano e a forma de pagamento, aperte Pagar e confirme pelo WhatsApp para receber o link de pagamento. Os carros do painel continuam salvos. Ou volte e continue testando grátis.';
+  if (txt) txt.textContent = 'Não precisa esperar os 7 dias grátis acabarem: escolha o plano e a forma de pagamento, aperte Pagar e confirme pelo WhatsApp para receber o link de pagamento. Os carros do painel continuam salvos. Ou volte e continue testando grátis.';
   if (btnVoltar) btnVoltar.classList.remove('hidden');
   document.getElementById('erroAtivacao').textContent = '';
   var b = document.getElementById('bloqueio');
