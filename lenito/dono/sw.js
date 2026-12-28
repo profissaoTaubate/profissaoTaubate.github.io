@@ -1,13 +1,13 @@
-var CACHE='lenito-web-v3';
-var ARQUIVOS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ARQUIVOS);}).then(function(){return self.skipWaiting();}));});
-self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return k!==CACHE?caches.delete(k):null;}));}).then(function(){return self.clients.claim();}));});
+var CACHE='lenito-web-v4';
+self.addEventListener('install',function(e){self.skipWaiting();});
+self.addEventListener('activate',function(e){e.waitUntil(
+  caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})
+  .then(function(){return self.clients.claim();})
+  .then(function(){return self.clients.matchAll({type:'window'});})
+  .then(function(cs){cs.forEach(function(c){try{c.navigate(c.url);}catch(err){}});})
+);});
 self.addEventListener('fetch',function(e){
   var url=new URL(e.request.url);
-  if(e.request.method!=='GET'||url.origin!==self.location.origin)return; /* nuvem sempre rede */
-  e.respondWith(fetch(e.request).then(function(r){
-    var copia=r.clone();
-    caches.open(CACHE).then(function(c){c.put(e.request,copia);});
-    return r;
-  }).catch(function(){return caches.match(e.request,{ignoreSearch:true});}));
+  if(e.request.method!=='GET'||url.origin!==self.location.origin)return;
+  e.respondWith(fetch(e.request,{cache:'no-store'}).catch(function(){return caches.match(e.request,{ignoreSearch:true});}));
 });

@@ -84,8 +84,7 @@
   .tempo-real { text-align:center; color:#8a95a7; font-size:14px; margin-top:18px; }
 
   .hidden { display:none !important; }
-  #trialBanner { background:#0a1020; border-bottom:2px solid #f0aa1e; color:#ffe082;
-    padding:9px 14px; font-size:13px; text-align:center; }
+  #trialBanner { display:block; position:sticky; top:0; z-index:999; background:linear-gradient(90deg,#ffd54f,#ffb300); border-bottom:3px solid #e65100; color:#3e2723; padding:16px 14px; font-size:19px; font-weight:900; text-align:center; line-height:1.35; box-shadow:0 3px 10px rgba(0,0,0,.25); }
   #trialBanner button { background:#f0aa1e; color:#0a1020; border:none; border-radius:999px;
     padding:6px 14px; font-size:13px; font-weight:800; margin-left:10px; }
   #bloqueio { position:fixed; inset:0; background:#0a1020; z-index:50; overflow-y:auto; padding:28px 18px 40px; }
@@ -122,7 +121,7 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 </head>
 <body>
-<div id="trialBanner">Teste grátis: válido por 7 dias</div>
+<div id="trialBanner" style="display:block;background:#ffb300;color:#3e2723;padding:16px 14px;font-size:19px;font-weight:900;text-align:center;border-bottom:3px solid #e65100">🎁 Teste grátis: válido por 7 dias — restam 7 dias</div>
 <header>
   <img id="logoTopo" alt="Lenito Automóveis">
   <div><div class="tit" id="titTela">Painel do dono</div><div class="sub">Lenito Automóveis — Dono</div></div>
@@ -456,8 +455,8 @@ function aplicarLicenca() {
     if (banner) {
       if (licenca.status === 'teste') {
         var msg = licenca.restam > 0
-          ? 'Teste grátis: válido por 7 dias — restam ' + licenca.restam + (licenca.restam === 1 ? ' dia' : ' dias') + '.'
-          : 'Teste grátis: válido por 7 dias — último dia.';
+          ? '🎁 Teste grátis: válido por 7 dias — restam ' + licenca.restam + (licenca.restam === 1 ? ' dia' : ' dias') + '.'
+          : '🎁 Teste grátis: válido por 7 dias — último dia.';
         banner.innerHTML = '';
         var span = document.createElement('span');
         span.textContent = msg;
@@ -584,7 +583,7 @@ function ativarCodigo() {
 }
 try { aplicarLicenca(); } catch (e) {
   var _b = document.getElementById('trialBanner');
-  if (_b) { _b.textContent = 'Teste grátis: válido por 7 dias'; _b.classList.remove('hidden'); }
+  if (_b) { _b.textContent = '🎁 Teste grátis: válido por 7 dias — restam 7 dias'; _b.classList.remove('hidden'); }
 }
 /* ===== fim licença ===== */
 
@@ -808,7 +807,7 @@ verificarAtivacaoLoja();
       if(_recarregou || !_tinhaControlador) return; _recarregou=true; window.location.reload();
     });
     window.addEventListener('load',function(){
-      navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+      navigator.serviceWorker.register('sw.js?v=4',{updateViaCache:'none'})
         .then(function(reg){ if(reg && reg.update) reg.update(); })
         .catch(function(){});
     });
